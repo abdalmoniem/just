@@ -5,7 +5,7 @@ fn windows_shell_setting() {
   Test::new()
     .justfile(
       r#"
-      set windows-shell := ["pwsh.exe", "-NoLogo", "-Command"]
+      set windows-shell := ["pwsh.exe", "-NoProfile", "-NoLogo", "-Command"]
       set shell := ["asdfasdfasdfasdf"]
 
       foo:

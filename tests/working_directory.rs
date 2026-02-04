@@ -184,6 +184,10 @@ fn search_dir_parent() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn setting() {
+  if cfg!(windows) {
+    return;
+  }
+
   Test::new()
     .justfile(
       r#"

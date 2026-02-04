@@ -9,7 +9,7 @@ fn powershell() {
     .justfile(
       r"
 default:
-  #!powershell
+  #!powershell -NoProfile
   Write-Host Hello-World
 ",
     )
@@ -26,7 +26,7 @@ fn powershell_exe() {
     .justfile(
       r"
 default:
-  #!powershell.exe
+  #!powershell.exe -NoProfile
    Write-Host Hello-World
 ",
     )

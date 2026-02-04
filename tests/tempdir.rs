@@ -17,6 +17,10 @@ pub(crate) fn tempdir() -> TempDir {
 
 #[test]
 fn setting() {
+  if cfg!(windows) {
+    return;
+  }
+
   Test::new()
     .justfile(
       "

@@ -72,7 +72,7 @@ fn powershell() {
   let tmp = temptree! {
       justfile: r#"
 
-set shell := ["powershell.exe", "-c"]
+set shell := ["powershell.exe", "-NoProfile", "-c"]
 
 x := `Write-Host "Hello, world!"`
 

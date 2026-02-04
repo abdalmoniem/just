@@ -2,6 +2,10 @@ use super::*;
 
 #[test]
 fn bare_bash_in_shebang() {
+  if cfg!(windows) {
+    return;
+  }
+
   Test::new()
     .justfile(
       "

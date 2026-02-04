@@ -3,7 +3,7 @@ use super::*;
 pub(crate) const DEFAULT_SHELL: &str = "sh";
 pub(crate) const DEFAULT_SHELL_ARGS: &[&str] = &["-cu"];
 pub(crate) const WINDOWS_POWERSHELL_SHELL: &str = "powershell.exe";
-pub(crate) const WINDOWS_POWERSHELL_ARGS: &[&str] = &["-NoLogo", "-Command"];
+pub(crate) const WINDOWS_POWERSHELL_ARGS: &[&str] = &["-NoProfile", "-NoLogo", "-Command"];
 
 #[derive(Debug, PartialEq, Serialize, Default)]
 pub(crate) struct Settings {
@@ -101,7 +101,7 @@ mod tests {
     if cfg!(windows) {
       assert_eq!(
         settings.shell(&config),
-        ("powershell.exe", vec!["-NoLogo", "-Command"])
+        ("powershell.exe", vec!["-NoProfile", "-NoLogo", "-Command"])
       );
     } else {
       assert_eq!(settings.shell(&config), ("sh", vec!["-cu"]));
